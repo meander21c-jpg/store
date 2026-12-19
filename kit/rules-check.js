@@ -17,7 +17,7 @@
   }
   function field(re) {
     var out = null;
-    document.querySelectorAll('label').forEach(function (l) { if (out) return; var c = l.control || l.querySelector('input,select,textarea'); if (c && re.test(l.textContent)) out = c; });
+    document.querySelectorAll('label').forEach(function (l) { if (out) return; var c = l.control || l.querySelector('input,select,textarea'); if (!c) { var nx = l.nextElementSibling; if (nx && /^(INPUT|SELECT|TEXTAREA)$/.test(nx.tagName)) c = nx; } if (c && re.test(l.textContent)) out = c; });
     return out;
   }
   function panel() {

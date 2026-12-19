@@ -4,7 +4,7 @@
   function fields() {
     var out = [];
     document.querySelectorAll('label').forEach(function (l) {
-      var c = l.control || l.querySelector('input,select,textarea');
+      var c = l.control || l.querySelector('input,select,textarea'); if (!c) { var nx = l.nextElementSibling; if (nx && /^(INPUT|SELECT|TEXTAREA)$/.test(nx.tagName)) c = nx; }
       if (!c || c.type === 'file' || c.type === 'button') return;
       out.push({ k: l.textContent.trim().split('\n')[0].trim().slice(0, 40), el: c });
     });
