@@ -43,7 +43,7 @@ for b in D['buildings']:
     for x in reversed(ss):
       if x in('미입금','확인 전'):run+=1
       else:break
-    if run>=2: arrears.append({'building':b['name'],'unit':u['unit'],'name':name,'rent_man':r,'deposit_man':u.get('deposit'),'months':[mm for mm,x in zip(months,ss) if x in('미입금','확인 전')][-run:],'start':u.get('start'),'end':u.get('baseEnd')})
+    if run>=2: arrears.append({'building':b['name'],'unit':u['unit'],'name':name,'rent_man':r,'deposit_man':u.get('deposit'),'months':[mm for mm,x in zip(months,ss) if x in('미입금','확인 전')][-run:],'start':u.get('start'),'end':u.get('baseEnd'),'commercial':bool(u.get('commercial'))})
 y,m=ym.split('-')
 cnt={s:sum(1 for x in rows if x[5]==s) for s in ['입금','미입금','확인 전','공실']}
 tr=''.join(f"<tr class='{ {'입금':'ok','미입금':'bad','확인 전':'warn','공실':'mute'}[r[5]] }'><td>{html.escape(r[0])}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td class=n>{r[3]:,}만</td><td class=n>{r[4]}</td><td>{r[5]}</td><td class=n>{r[6]:,}</td></tr>" for r in rows)
